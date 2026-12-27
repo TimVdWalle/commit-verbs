@@ -1,23 +1,19 @@
 #!/bin/zsh
 
+# Puts an emoji before the commit message's first word, the verb.
 COMMIT_MSG_FILE=$1
-COMMIT_SOURCE=$2
-SHA1=$3
 
-# Read the first word of the commit message and capitalize it
-FIRST_WORD=$(head -n1 $COMMIT_MSG_FILE | awk '{print toupper(substr($1,1,1)) tolower(substr($1,2));}')
+# Verbs are ASCII; byte-wise parsing also leaves existing emoji prefixes safe.
+# The first word is capitalised, so "add" and "ADD" both match "Add".
+FIRST_WORD=$(head -n1 "$COMMIT_MSG_FILE" | LC_ALL=C awk '{print toupper(substr($1,1,1)) tolower(substr($1,2));}')
 
-# Create an associative array for emojis with the first word included
+# Each verb and the emoji and words that replace it.
 typeset -A emoji_map
 emoji_map=(
-    "Initial" "🎉 Initiate"
-    "Start" "🎉 Initiate"
-    "First_commit" "🎉 Initiate"
-    "Firstcommit" "🎉 Initiate"
     "Add" "✨ Add"
     "Clean" "🧹 Clean"
     "Configure" "⚙️ Configure"
-    "Correct" "✏️ Correct typo"
+    "Correct" "✏️ Correct"
     "Correcttypo" "✏️ Correct typo"
     "Correct_typo" "✏️ Correct typo"
     "Deploy" "🚀 Deploy"
@@ -26,7 +22,7 @@ emoji_map=(
     "Experiment" "🧪 Experiment"
     "Expand" "📈 Expand"
     "Fix" "🕸️ Fix"
-    "Fixbug" "🕸 Fix"
+    "Fixbug" "🕸️ Fix"
     "Fix_bug" "🕸️ Fix"
     "Hotfix" "🚑 Hotfix"
     "Localize" "🌍 Localize"
@@ -39,20 +35,18 @@ emoji_map=(
     "Style" "💅 Style"
     "Test" "🧪 Test"
     "Update" "🌟 Update"
-    "Updateui" " 🎨 Update UI"
-    "Update_ui" " 🎨 Update UI"
+    "Updateui" "🎨 Update UI"
+    "Update_ui" "🎨 Update UI"
     "Update_comment" "💡 Update comment"
     "Updatecomment" "💡 Update comment"
     "Update_copy" "💬 Update copy"
     "Updatecopy" "💬 Update copy"
     "Upgrade" "⬆️ Upgrade"
     "Tag" "🔖 Tag"
-    "Wip" "🚧 WIP"
-    "WIP" "🚧 WIP"
 )
 
-# Check if the first word is in the map
 if [[ ${emoji_map[$FIRST_WORD]} ]]; then
-    # Replace the first word with the corresponding emoji and description
-    sed -i '' "1s/^[^ ]* */${emoji_map[$FIRST_WORD]} /" $COMMIT_MSG_FILE
+    # Writing through a temporary file works with both macOS and GNU sed.
+    sed "1s/^[[:space:]]*[^[:space:]]*[[:space:]]*/${emoji_map[$FIRST_WORD]} /" "$COMMIT_MSG_FILE" > "$COMMIT_MSG_FILE.tmp" &&
+        mv "$COMMIT_MSG_FILE.tmp" "$COMMIT_MSG_FILE"
 fi

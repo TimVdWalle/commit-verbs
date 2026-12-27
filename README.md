@@ -2,14 +2,10 @@
 
 | Keyword          | Emoji Replacement     |
 |------------------|-----------------------|
-| Initial          | 🎉 Initiate           |
-| Start            | 🎉 Initiate           |
-| First_commit     | 🎉 Initiate           |
-| Firstcommit      | 🎉 Initiate           |
 | Add              | ✨ Add                |
 | Clean            | 🧹 Clean              |
 | Configure        | ⚙️ Configure          |
-| Correct          | ✏️ Correct typo       |
+| Correct          | ✏️ Correct            |
 | Correcttypo      | ✏️ Correct typo       |
 | Correct_typo     | ✏️ Correct typo       |
 | Deploy           | 🚀 Deploy             |
@@ -39,5 +35,3 @@
 | Updatecopy       | 💬 Update copy        |
 | Upgrade          | ⬆️ Upgrade            |
 | Tag              | 🔖 Tag                |
-| Wip              | 🚧 WIP                |
-| WIP              | 🚧 WIP                |
